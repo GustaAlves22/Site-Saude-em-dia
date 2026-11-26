@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Saúde em Dia: uma plataforma acadêmica para organizar medicamentos, consultas, vacinas e lembretes de saúde.">
+  <title>Saúde em Dia | Organização e cuidado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#inicio" aria-label="Saúde em Dia - início">
+        <span class="brand-mark">+</span>
+        <span>Saúde em <strong>Dia</strong></span>
+      </a>
+
+      <div class="sidebar-label">MENU PRINCIPAL</div>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <button class="nav-item active" type="button" data-view="dashboard"><span class="nav-icon">⌂</span> Visão geral</button>
+        <button class="nav-item" type="button" data-view="medicamentos"><span class="nav-icon">✚</span> Medicamentos</button>
+        <button class="nav-item" type="button" data-view="consultas"><span class="nav-icon">▦</span> Consultas</button>
+        <button class="nav-item" type="button" data-view="vacinas"><span class="nav-icon">♡</span> Vacinação</button>
+        <button class="nav-item" type="button" data-view="lembretes"><span class="nav-icon">◷</span> Lembretes</button>
+        <button class="nav-item" type="button" data-view="notificacoes"><span class="nav-icon">♧</span> Notificações <span class="nav-count" id="navNotificationCount">0</span></button>
+      </nav>
+
+      <div class="sidebar-tip">
+        <span class="tip-icon">💚</span>
+        <strong>Cuidar também é acompanhar.</strong>
+        <p>Organize informações e compromissos de saúde em um só lugar.</p>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="ods-mark"><span>3</span><div><strong>ODS 3</strong><small>Saúde e Bem-Estar</small></div></div>
+        <span class="academic-label">Protótipo acadêmico</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="mobileMenuButton" type="button" aria-label="Abrir menu">☰</button>
+          <div>
+            <p class="eyebrow" id="currentDate">PAINEL DE CUIDADOS</p>
+            <h1 id="pageTitle">Visão geral</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <label class="profile-switcher">
+            <span>Visualizando como</span>
+            <select id="roleSelect" aria-label="Selecionar perfil">
+              <option value="idoso">Idoso</option>
+              <option value="cuidador">Cuidador</option>
+            </select>
+          </label>
+          <button class="icon-button theme-button" id="themeButton" type="button" aria-label="Alternar tema">☾</button>
+          <div class="user-avatar" id="userAvatar" aria-label="Perfil atual">H</div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-view active" id="view-dashboard" aria-labelledby="pageTitle">
+          <div id="dashboardContent"></div>
+        </section>
+        <section class="page-view" id="view-medicamentos" aria-labelledby="pageTitle">
+          <div id="medicamentosContent"></div>
+        </section>
+        <section class="page-view" id="view-consultas" aria-labelledby="pageTitle">
+          <div id="consultasContent"></div>
+        </section>
+        <section class="page-view" id="view-vacinas" aria-labelledby="pageTitle">
+          <div id="vacinasContent"></div>
+        </section>
+        <section class="page-view" id="view-lembretes" aria-labelledby="pageTitle">
+          <div id="lembretesContent"></div>
+        </section>
+        <section class="page-view" id="view-notificacoes" aria-labelledby="pageTitle">
+          <div id="notificacoesContent"></div>
+        </section>
+
+        <footer class="app-footer">
+          <span>Saúde em Dia · Projeto acadêmico relacionado ao ODS 3</span>
+          <span>Informações demonstrativas — não substituem orientação profissional.</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <dialog class="modal" id="itemDialog">
+    <form class="modal-card" id="itemForm">
+      <div class="modal-heading">
+        <div><span class="section-kicker">CADASTRO</span><h2 id="modalTitle">Novo registro</h2></div>
+        <button class="icon-button" id="closeModalButton" type="button" aria-label="Fechar">×</button>
+      </div>
+      <div id="modalFields" class="modal-fields"></div>
+      <p class="form-note" id="modalNote">Cadastre somente informações fornecidas pelo usuário ou responsável de saúde.</p>
+      <div class="modal-actions">
+        <button class="button button-ghost" id="cancelModalButton" type="button">Cancelar</button>
+        <button class="button button-primary" type="submit">Salvar registro</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

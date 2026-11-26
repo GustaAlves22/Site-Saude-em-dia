@@ -1,0 +1,7 @@
+{
+  "name": "saude-em-dia-ods3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Protótipo acadêmico de organização de cuidados com saúde usando JavaScript e POO"
+}
